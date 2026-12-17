@@ -1,26 +1,126 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-body), ui-sans-serif, sans-serif;
+
+  /* Cores da marca (do logótipo Higitirso) */
+  --color-navy-950: #061f2f;
+  --color-navy-900: #08344d;
+  --color-navy-800: #10354d;
+  --color-navy-700: #194a67;
+  --color-brand-700: #0e6a8b;
+  --color-brand-600: #1482a8;
+  --color-brand-500: #1d97c1;
+  --color-brand-400: #3db4dc;
+  --color-brand-300: #7fd0ea;
+  --color-brand-200: #b9e4f3;
+  --color-brand-100: #dff3fa;
+  --color-brand-50: #f0f9fc;
+  --color-mist: #f5f8fa;
+  --color-ink: #1d2b36;
+  --color-muted: #5b6b78;
+  --color-line: #e3eaef;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-marquee: marquee 40s linear infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-white font-sans text-ink;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-navy-900;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-brand-400 text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-brand-600;
+  }
+  .title-xl {
+    @apply text-4xl leading-[1.05] font-bold sm:text-5xl lg:text-6xl;
+  }
+  .title-lg {
+    @apply text-3xl leading-tight font-bold sm:text-4xl lg:text-5xl;
+  }
+  .title-md {
+    @apply text-2xl leading-snug font-bold sm:text-3xl;
+  }
+  .lead {
+    @apply text-lg leading-relaxed text-muted;
+  }
+  /* Forma «gota» inspirada na referência: cantos muito arredondados, um canto reto */
+  .shape-drop {
+    border-radius: 2.75rem 2.75rem 2.75rem 0.5rem;
+  }
+  .shape-drop-r {
+    border-radius: 2.75rem 2.75rem 0.5rem 2.75rem;
+  }
+  .shape-leaf {
+    border-radius: 0.5rem 3.5rem 0.5rem 3.5rem;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-600 to-brand-400 bg-clip-text text-transparent;
+  }
+  /* Destaque em fundos escuros (hero): azul claro da marca */
+  .text-gradient-light {
+    background-image: linear-gradient(100deg, var(--color-brand-300) 0%, var(--color-brand-400) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-brand-gradient {
+    background-image: linear-gradient(120deg, var(--color-navy-900) 0%, var(--color-brand-700) 55%, var(--color-brand-500) 100%);
+  }
+  .overlay-brand {
+    background-image: linear-gradient(115deg, rgb(6 31 47 / 0.92) 0%, rgb(14 106 139 / 0.72) 55%, rgb(29 151 193 / 0.35) 100%);
+  }
+  .overlay-card {
+    background-image: linear-gradient(180deg, rgb(6 31 47 / 0) 30%, rgb(6 31 47 / 0.55) 62%, rgb(8 52 77 / 0.92) 100%);
+  }
+  .grain {
+    background-image: radial-gradient(rgb(20 130 168 / 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Estado inicial dos elementos animados (evita «flash» antes do GSAP) */
+.js [data-reveal] { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
+@keyframes scrollcue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
 }
